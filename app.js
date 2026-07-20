@@ -19,6 +19,51 @@ let HERBS = [];
 let HERB_MAP = new Map();
 let CURRENT_DETAIL = null;
 
+const UI_TEXT = {
+  fi: {
+    pageTitle: "Tunnista kasvi.<br><em>Tunne luonto.</em>",
+    eyebrow: "POHJOISEN LUONTO-OPAS",
+    heroCopy: "Luotettava, rauhallinen kasviopas retkille ja arjen uteliaisuuteen.",
+    herbCount: "kasvia oppaassa",
+    finder: "Kasvien haku ja suodatus",
+    search: "Hae nimellä, käyttötavalla tai kasvupaikalla",
+    clear: "Tyhjennä haku",
+    hideToxic: "Piilota myrkylliset kasvit",
+    collection: "KASVIKOKOELMA",
+    allHerbs: "Kaikki kasvit",
+    back: "Takaisin",
+    close: "Sulje kasvin tiedot",
+    footer: "NordHerb · Opiskele luontoa turvallisesti",
+    loading: "Kasveja ladataan…",
+    noMatch: "Yksikään kasvi ei vastaa suodatuksiasi.",
+    searchLabel: "hakua",
+    toxicFilter: "myrkyllisyysrajausta",
+    shown: "kasvia /",
+    shownEnd: "näytetään",
+  },
+  en: {
+    pageTitle: "Identify plants.<br><em>Know nature.</em>",
+    eyebrow: "A NORTHERN NATURE GUIDE",
+    heroCopy: "A calm, reliable plant guide for trips outdoors and everyday curiosity.",
+    herbCount: "plants in the guide",
+    finder: "Plant search and filters",
+    search: "Search by name, use, or habitat",
+    clear: "Clear search",
+    hideToxic: "Hide toxic plants",
+    collection: "PLANT COLLECTION",
+    allHerbs: "All plants",
+    back: "Back",
+    close: "Close plant details",
+    footer: "NordHerb · Learn about nature safely",
+    loading: "Plants are still loading…",
+    noMatch: "No plants match your filters.",
+    searchLabel: "search",
+    toxicFilter: "toxic-plant filter",
+    shown: "of",
+    shownEnd: "plants shown",
+  },
+};
+
 const SAFETY_ALIASES = new Map(
   Object.entries({
     safe: "safe",
@@ -187,9 +232,9 @@ function buildImageEl(herb, options = {}) {
   }
 
   let src = null;
-  const images = herb.images;
+  const images = herb.images || (herb.image ? [herb.image] : []);
   if (images && images.length) {
-    src = `./images/${images[0]}`;
+    src = images[0].startsWith("images/") ? `./${images[0]}` : `./images/${images[0]}`;
   } else {
     const guess =
       herb.id ||
@@ -550,8 +595,28 @@ function updateLangButton() {
   btn.textContent = next;
   // aria-pressed = true kun EN on aktiivinen (eli nykyinen kieli on EN)
   btn.setAttribute("aria-pressed", LANG === "en" ? "true" : "false");
+  btn.setAttribute("aria-label", LANG === "fi" ? "Switch language to English" : "Vaihda kieli suomeen");
 }
 
+function syncLanguageButton() {
+  const text = UI_TEXT[LANG];
+  document.documentElement.lang = LANG;
+  document.title = LANG === "fi" ? "NordHerb – kasviopas" : "NordHerb – plant guide";
+  $("#pageTitle").innerHTML = text.pageTitle;
+  $(".hero .eyebrow").textContent = text.eyebrow;
+  $(".hero__copy").textContent = text.heroCopy;
+  $("#herbCount")?.nextSibling && ($("#herbCount").nextSibling.textContent = ` ${text.herbCount}`);
+  $(".finder")?.setAttribute("aria-label", text.finder);
+  $("#searchBox")?.setAttribute("placeholder", text.search);
+  $("#searchClear")?.setAttribute("aria-label", text.clear);
+  $(".filter-toggle span:last-child") && ($(".filter-toggle span:last-child").textContent = text.hideToxic);
+  $(".section-heading .eyebrow").textContent = text.collection;
+  $("#collectionTitle").textContent = text.allHerbs;
+  $("#detailClose")?.setAttribute("aria-label", text.close);
+  $("#detailClose span") && ($("#detailClose span").textContent = text.back);
+  $(".footer .container").textContent = text.footer;
+  updateLangButton();
+}
 
 function updateStatus(total, visible, query, toxicActive) {
   const statusEl = $("#statusMessage");
@@ -560,18 +625,18 @@ function updateStatus(total, visible, query, toxicActive) {
   const queryActive = query.length > 0;
 
   if (!total) {
-    statusEl.textContent = "Herbs are still loading...";
+    statusEl.textContent = UI_TEXT[LANG].loading;
     statusEl.hidden = false;
     return;
   }
 
   if (!visible) {
-    let message = "No herbs match your filters.";
+    let message = UI_TEXT[LANG].noMatch;
     const parts = [];
-    if (queryActive) parts.push(`search "${query}"`);
-    if (toxicActive) parts.push("toxic filter");
+    if (queryActive) parts.push(`${UI_TEXT[LANG].searchLabel} “${query}”`);
+    if (toxicActive) parts.push(UI_TEXT[LANG].toxicFilter);
     if (parts.length) {
-      message += ` Try adjusting the ${parts.join(" and ")}.`;
+      message += LANG === "fi" ? ` Kokeile muuttaa ${parts.join(" ja ")}.` : ` Try adjusting the ${parts.join(" and ")}.`;
     }
     statusEl.textContent = message;
     statusEl.hidden = false;
@@ -580,9 +645,9 @@ function updateStatus(total, visible, query, toxicActive) {
 
   if (queryActive || toxicActive) {
     const parts = [];
-    if (queryActive) parts.push(`search "${query}"`);
-    if (toxicActive) parts.push("toxic filter");
-    statusEl.textContent = `${visible} of ${total} herbs shown (${parts.join(" + ")}).`;
+    if (queryActive) parts.push(`${UI_TEXT[LANG].searchLabel} “${query}”`);
+    if (toxicActive) parts.push(UI_TEXT[LANG].toxicFilter);
+    statusEl.textContent = LANG === "fi" ? `${visible} ${UI_TEXT[LANG].shown} ${total} ${UI_TEXT[LANG].shownEnd} (${parts.join(" + ")}).` : `${visible} ${UI_TEXT[LANG].shown} ${total} ${UI_TEXT[LANG].shownEnd} (${parts.join(" + ")}).`;
     statusEl.hidden = false;
   } else {
     statusEl.hidden = true;
@@ -692,11 +757,6 @@ boot().catch((err) => {
   if (statusEl) {
     statusEl.textContent = "Could not load herb data.";
     statusEl.hidden = false;
-    updateLangButton();
-    function syncLanguageButton(){
-  updateLangButton();
-}
-
-
+    syncLanguageButton();
   }
 });
