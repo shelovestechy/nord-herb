@@ -119,6 +119,19 @@ Screenshots and UI previews will be added later.
 
 ---
 
+## 🌐 Publishing with GitHub Pages
+
+This is a static web app and should be published from the repository root.
+
+1. Open the repository on GitHub and go to **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select the branch that contains `index.html` (for example `main`) and the **`/(root)`** folder, then save.
+4. Wait for GitHub Pages to publish the site. GitHub will show the public URL on the same page.
+
+The app uses relative asset paths so it works both on a custom domain and at a project URL such as `https://account.github.io/repository-name/`. The `.nojekyll` file prevents GitHub Pages from processing the static files with Jekyll.
+
+---
+
 ## 🪷 Notes
 
 This is a personal project created for learning, documentation, and sharing knowledge.  

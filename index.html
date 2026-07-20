@@ -1,31 +1,66 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>NordHerb – testi</title>
-  <meta name="theme-color" content="#4d8f54" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f0e8" />
+  <meta name="description" content="NordHerb on rauhallinen, kaksikielinen kasviopas pohjoisen luontoon." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="stylesheet" href="./styles.css" />
-  <style>
-    /* pieni debug-banneri näkyviin ilman styles.css:täkin */
-    #debug{position:sticky;top:0;z-index:10;background:#222;color:#fff;
-      padding:8px 12px;border-bottom:1px solid #444;font:14px/1.3 system-ui}
-    #herbGrid{padding:12px}
-    .ok{color:#9cff9c} .warn{color:#ffe08a} .err{color:#ff9c9c}
-  </style>
+  <title>NordHerb – kasviopas</title>
 </head>
 <body>
-  <div id="debug">Ladataan…</div>
+  <header class="site-header">
+    <div class="app-bar container">
+      <a class="brand" href="#top" aria-label="NordHerb etusivu">
+        <span class="brand__mark" aria-hidden="true">✦</span>
+        <span>NordHerb</span>
+      </a>
+      <button id="langBtn" class="language-button" type="button" aria-label="Vaihda kieli englantiin">EN</button>
+    </div>
+  </header>
 
-  <main id="herbGrid"></main>
+  <main id="top">
+    <section class="hero container" aria-labelledby="pageTitle">
+      <p class="eyebrow">POHJOISEN LUONTO-OPAS</p>
+      <h1 id="pageTitle">Tunnista kasvi.<br><em>Tunne luonto.</em></h1>
+      <p class="hero__copy">Luotettava, rauhallinen kasviopas retkille ja arjen uteliaisuuteen.</p>
+      <div class="hero__meta"><span class="hero__dot" aria-hidden="true"></span><span><strong id="herbCount">—</strong> kasvia oppaassa</span></div>
+    </section>
 
+    <section class="finder container" aria-label="Kasvien haku ja suodatus">
+      <label class="search-field" for="searchBox">
+        <span class="search-field__icon" aria-hidden="true">⌕</span>
+        <input id="searchBox" type="search" inputmode="search" autocomplete="off" placeholder="Hae nimellä, käyttötavalla tai kasvupaikalla" />
+        <button id="searchClear" class="search-clear" type="button" hidden aria-label="Tyhjennä haku">×</button>
+      </label>
+      <label class="filter-toggle" for="hideToxic">
+        <input id="hideToxic" type="checkbox" />
+        <span class="filter-toggle__control" aria-hidden="true"></span>
+        <span>Piilota myrkylliset kasvit</span>
+      </label>
+    </section>
+
+    <section class="collection container" aria-labelledby="collectionTitle">
+      <div class="section-heading">
+        <div><p class="eyebrow">KASVIKOKOELMA</p><h2 id="collectionTitle">Kaikki kasvit</h2></div>
+        <span class="section-heading__ornament" aria-hidden="true">❋</span>
+      </div>
+      <p id="statusMessage" class="status-message" role="status" hidden></p>
+      <div id="herbGrid" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div id="detailOverlay" class="detail-overlay" hidden>
+    <div class="detail-overlay__backdrop" data-close-detail></div>
+    <section class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="detail-panel__bar"><button id="detailClose" class="close-button" type="button" aria-label="Sulje kasvin tiedot">← <span>Takaisin</span></button></div>
+      <div id="detailContent"></div>
+    </section>
+  </div>
+
+  <footer class="footer"><div class="container">NordHerb · Opiskele luontoa turvallisesti</div></footer>
   <script src="./app.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      // HUOM: jos välimuisti kiukuttelee, vaihda myöhemmin cache-nimiä service-workerissa
-      navigator.serviceWorker.register("./service-worker.js");
-    }
-  </script>
+  <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
 </body>
 </html>
