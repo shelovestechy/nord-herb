@@ -1,11 +1,12 @@
-const CACHE_NAME = "nordherb-v2";
+const CACHE_NAME = "nordherb-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./data/herbs.json",
-  "./manifest.webmanifest"
+  "./manifest.webmanifest",
+  "./icons/icon.svg"
 ];
 
 self.addEventListener("install", (e) => {

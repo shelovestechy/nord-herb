@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f0e8" />
-  <meta name="description" content="NordHerb on rauhallinen, kaksikielinen kasviopas pohjoisen luontoon." />
+  <meta name="description" content="NordHerb on kaksikielinen kasvioppimisen projekti pohjoisen luontoon." />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="./styles.css" />
   <title>NordHerb – kasviopas</title>
 </head>
@@ -24,8 +25,9 @@
     <section class="hero container" aria-labelledby="pageTitle">
       <p class="eyebrow">POHJOISEN LUONTO-OPAS</p>
       <h1 id="pageTitle">Tunnista kasvi.<br><em>Tunne luonto.</em></h1>
-      <p class="hero__copy">Luotettava, rauhallinen kasviopas retkille ja arjen uteliaisuuteen.</p>
+      <p class="hero__copy">Kaksikielinen kasviopas retkille ja arjen uteliaisuuteen.</p>
       <div class="hero__meta"><span class="hero__dot" aria-hidden="true"></span><span><strong id="herbCount">—</strong> kasvia oppaassa</span></div>
+      <p id="safetyNotice" class="safety-notice">Oppimisprojekti – älä tunnista, kerää tai käytä kasvia vain tämän sovelluksen tietojen perusteella.</p>
     </section>
 
     <section class="finder container" aria-label="Kasvien haku ja suodatus">
@@ -59,7 +61,7 @@
     </section>
   </div>
 
-  <footer class="footer"><div class="container">NordHerb · Opiskele luontoa turvallisesti</div></footer>
+  <footer class="footer"><div class="container">NordHerb · Kasvioppimisen projekti</div></footer>
   <script src="./app.js"></script>
   <script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("./service-worker.js");</script>
 </body>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+  <title id="title">NordHerb</title>
+  <desc id="description">A simple white leaf on a dark green background</desc>
+  <rect width="512" height="512" rx="112" fill="#2f6c3c"/>
+  <path d="M385 116c-123 7-213 54-249 139-25 59-3 120 47 142 49 21 104 1 138-47 43-61 51-148 64-234Z" fill="#f4f0e8"/>
+  <path d="M137 399c39-85 101-150 190-207" fill="none" stroke="#2f6c3c" stroke-width="18" stroke-linecap="round"/>
+</svg>

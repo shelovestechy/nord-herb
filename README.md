@@ -1,146 +1,94 @@
-# 🌿 NordHerb App  
-**Nature’s medicine, in your pocket.**
+# 🌿 NordHerb
 
-📱 **Platform:** Android & iOS  
-🌍 **Languages:** Finnish 🇫🇮 & English 🇬🇧  
-🧠 **Built with:** HTML · CSS · JavaScript · React Native  
-📦 **Data source:** JSON (moving toward SQLite)  
-🌸 **Status:** In development  
-🌿 **Herbs in database:** 175+  
-💡 **Type:** Personal learning & research project  
+A bilingual plant guide for Finnish and Nordic nature.
 
----
+This is a personal learning project where I combine nature, structured data and web development. The current version is a static web app built with HTML, CSS and JavaScript. It is online, works on mobile screens and keeps the core files available offline after the first visit.
 
-## 🌸 About the project
+🌐 [Open the live NordHerb app](https://shelovestechy.github.io/nord-herb/)
 
-**NordHerb** is an ongoing bilingual mobile app designed to help people recognize herbs, wild plants, and berries found in nature.
+## What works now
 
-The goal is to create a calm, informative, and visually clear tool for anyone interested in edible wild plants, traditional herbal uses, natural remedies, and plant safety.
+- 140 plant entries in Finnish and English
+- search by plant name and text content
+- Finnish/English language switch
+- plant detail view
+- safety labels and a filter for toxic plants
+- JSON-based plant data
+- service worker for the core offline files
+- fallback illustrations when a plant photo is missing
+- a separate offline editor for maintaining the data
 
-The app brings together folk knowledge and modern herbal information in one place, with offline access in mind — so it can be used outdoors, where it actually matters.
+The photo collection is still very incomplete. Apparently plants refuse to follow a software release schedule.
 
----
+## Important safety note
 
-## 🌿 What the app will allow you to do
+NordHerb is an educational learning project. It is not a medical guide and it must not be used as the only source for identifying, collecting or consuming a plant.
 
-- Identify herbs and plants by name or image  
-- Learn whether a plant is edible, medicinal, or toxic  
-- Read traditional uses for teas, salves, and remedies  
-- See which parts of the plant are safe to use  
-- Save personal notes, observations, or favorite recipes  
+Some entries include traditional uses and early research notes that still need a proper source review. Always verify a plant with an authoritative source or a qualified expert. Do not eat or use a plant based only on information in this app.
 
-The aim is to make plant knowledge accessible, grounded, and practical — without overwhelming the user.
+## Why I am building this
 
----
+I wanted to build something around a subject that genuinely interests me outside IT. The project has become a useful way to practise:
 
-## 🪴 Current development focus
+- working with a larger JSON data set
+- keeping Finnish and English content together
+- search and filtering logic
+- responsive user interface design
+- offline web application basics
+- thinking about warnings and uncertain information
 
-Development happens in phases.  
-While the repository may appear quiet at times, this is intentional.
+The last point became much bigger than I expected. A green leaf is not automatically a friendly leaf.
 
-At the moment, a large part of the work is focused on **collecting and organizing original image material**.  
-Building a herb identification app turned out to be a much larger image-collection process than initially expected.
+## Technical overview
 
-High-quality plant images require correct identification, seasonal awareness, consistency across species, and real-world fieldwork.
+The published version does not use React Native or a backend. It is intentionally simple:
 
-Because of this, development has temporarily shifted from code to groundwork.  
-Active feature development will continue once a solid image base is ready.
-
-This pause is not abandonment — it is foundation work.
-
----
-
-## 🧠 Technical overview
-
-The mobile app is built with **React Native**.  
-Plant data is currently stored in a structured **JSON file**, which is maintained separately and likely to be migrated to **SQLite** later for better scalability and offline performance.
-
-To manage this data efficiently, I built a small helper tool.
-
----
-
-## 🧰 Herb Editor Lite
-
-**Herb Editor Lite** is an offline HTML tool used to create and maintain the herb database.
-
-It allows me to:
-- add and edit herbs  
-- write bilingual descriptions (FI & EN)  
-- attach recipes and traditional uses  
-- mark toxicity and safety notes  
-- maintain consistent data structure  
-
-The editor acts as a staging environment before data is imported into the mobile app.
-
-📁 Location in repo:  
-`tools/herb-editor-lite/`
-
----
-
-## 🧩 Project structure
-```
-NordHerb-app/
-│
-├── data/
-│ └── herbs_140.json # Herbal data (FI & EN)
-│
-├── tools/
-│ └── herb-editor-lite/ # Offline editor for herb data
-│
-├── PROJECT_PLAN.md # Notes & future ideas
-├── README.md # This file
-└── .gitignore # Keeps the repo clean
+```text
+index.html             application page
+styles.css             responsive layout and visual design
+app.js                 data loading, search, language and detail views
+data/herbs.json        bilingual plant data
+service-worker.js      offline cache for core files
+manifest.webmanifest   installable web app metadata
+tools/                 Herb Editor Lite and older editor experiments
 ```
 
----
+Plant data stays in JSON for now. SQLite or another storage option may make sense later, but 140 plants do not need an enterprise database meeting just yet.
 
-## 🔮 Plans and goals
+## Herb Editor Lite
 
-- Build a complete bilingual herb library (FI & EN)  
-- Add toxicity levels and visual indicators  
-- Include recipes and traditional uses per herb  
-- Finalize the React Native mobile app  
-- Add image recognition for plant identification  
-- Enable full offline browsing  
+The repository includes a small offline editor I use for the plant data. It can add and edit bilingual entries, recipes, safety notes and other fields before the JSON is moved into the app.
 
----
+The editor is a working helper tool, but it also contains older experiments. The public web app in the repository root is the part I currently maintain first.
 
-## 🪶 Author
+## Current status
 
-**Karita J. — SheLovesTechy 🌸**  
-Building my path through tech —  
-*one command, one herb, one discovery at a time.*
+The web app is working and published. The project is still in development.
 
----
+Current work is mainly about:
 
-## 🖼️ Preview
+- collecting and checking image material
+- reviewing safety wording
+- improving source documentation
+- making safety categories more consistent
+- testing offline behaviour on different devices
 
-Screenshots and UI previews will be added later.
+Possible later ideas include personal notes, favourites, recipes and better regional filtering. Image recognition is only an idea at this point, not a feature.
 
----
+## Run locally
 
-## 🌐 Publishing with GitHub Pages
+The app loads its data with `fetch`, so opening `index.html` directly may not work in every browser. Start a small local web server in the repository folder:
 
-This is a static web app and should be published from the repository root.
+```powershell
+python -m http.server 8080
+```
 
-1. Open the repository on GitHub and go to **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select the branch that contains `index.html` (for example `main`) and the **`/(root)`** folder, then save.
-4. Wait for GitHub Pages to publish the site. GitHub will show the public URL on the same page.
+Then open `http://localhost:8080`.
 
-The app uses relative asset paths so it works both on a custom domain and at a project URL such as `https://account.github.io/repository-name/`. The `.nojekyll` file prevents GitHub Pages from processing the static files with Jekyll.
+## Project notes
 
----
+[PROJECT_JOURNAL.md](./PROJECT_JOURNAL.md) contains my less polished design notes and learning reflections. I keep it because real projects rarely develop in a perfectly straight line.
 
-## 🪷 Notes
+## Licence
 
-This is a personal project created for learning, documentation, and sharing knowledge.  
-All herb texts and translations are written by me, based on careful research and reliable sources.
-
-The structure, data, and design will continue to evolve as the project grows.
-
----
-
-🪷 *All original text and code © 2025-2026 Karita J.*  
-*Images belong to their respective creators.*  
-*This project is shared for learning and inspiration — not for reuse or redistribution.*
+The repository is shared publicly as a portfolio and learning project. The code, text, data and images are all rights reserved unless a file says otherwise. See [LICENSE](./LICENSE).

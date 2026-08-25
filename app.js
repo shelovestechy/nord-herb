@@ -23,7 +23,8 @@ const UI_TEXT = {
   fi: {
     pageTitle: "Tunnista kasvi.<br><em>Tunne luonto.</em>",
     eyebrow: "POHJOISEN LUONTO-OPAS",
-    heroCopy: "Luotettava, rauhallinen kasviopas retkille ja arjen uteliaisuuteen.",
+    heroCopy: "Kaksikielinen kasviopas retkille ja arjen uteliaisuuteen.",
+    safetyNotice: "Oppimisprojekti – älä tunnista, kerää tai käytä kasvia vain tämän sovelluksen tietojen perusteella.",
     herbCount: "kasvia oppaassa",
     finder: "Kasvien haku ja suodatus",
     search: "Hae nimellä, käyttötavalla tai kasvupaikalla",
@@ -33,7 +34,7 @@ const UI_TEXT = {
     allHerbs: "Kaikki kasvit",
     back: "Takaisin",
     close: "Sulje kasvin tiedot",
-    footer: "NordHerb · Opiskele luontoa turvallisesti",
+    footer: "NordHerb · Kasvioppimisen projekti",
     loading: "Kasveja ladataan…",
     noMatch: "Yksikään kasvi ei vastaa suodatuksiasi.",
     searchLabel: "hakua",
@@ -44,7 +45,8 @@ const UI_TEXT = {
   en: {
     pageTitle: "Identify plants.<br><em>Know nature.</em>",
     eyebrow: "A NORTHERN NATURE GUIDE",
-    heroCopy: "A calm, reliable plant guide for trips outdoors and everyday curiosity.",
+    heroCopy: "A bilingual plant guide for trips outdoors and everyday curiosity.",
+    safetyNotice: "Learning project – do not identify, collect or use a plant based only on information in this app.",
     herbCount: "plants in the guide",
     finder: "Plant search and filters",
     search: "Search by name, use, or habitat",
@@ -54,7 +56,7 @@ const UI_TEXT = {
     allHerbs: "All plants",
     back: "Back",
     close: "Close plant details",
-    footer: "NordHerb · Learn about nature safely",
+    footer: "NordHerb · Plant learning project",
     loading: "Plants are still loading…",
     noMatch: "No plants match your filters.",
     searchLabel: "search",
@@ -605,6 +607,7 @@ function syncLanguageButton() {
   $("#pageTitle").innerHTML = text.pageTitle;
   $(".hero .eyebrow").textContent = text.eyebrow;
   $(".hero__copy").textContent = text.heroCopy;
+  $("#safetyNotice").textContent = text.safetyNotice;
   $("#herbCount")?.nextSibling && ($("#herbCount").nextSibling.textContent = ` ${text.herbCount}`);
   $(".finder")?.setAttribute("aria-label", text.finder);
   $("#searchBox")?.setAttribute("placeholder", text.search);
