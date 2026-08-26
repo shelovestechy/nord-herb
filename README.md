@@ -66,13 +66,20 @@ There is no dramatic launch plan. I am building NordHerb one useful piece at a t
 
 - grow the collection to cover Finland more fully
 - expand gradually to plants found across the other Nordic countries
+- make the full mobile guide work offline
 - add a **Found in Finland** map
 - let people save favourites and personal plant mixes
 - connect plants directly to related recipes
+- add practical guides for drying, freezing and storing herbs
 - add a private field journal for personal notes
 - add regional filters when the collection grows large enough
+- prepare the app for a small public beta and later app store distribution
+- find the right collaborators for plant knowledge, photography or testing
+- decide whether a paid Pro version makes sense after the real running costs are known
 
 The order may change. A hobby project is allowed to wander a little.
+
+🗺️ **[Read the full NordHerb roadmap](./ROADMAP.md)**
 
 ## 🔎 About the plant suggestion feature
 
@@ -118,6 +125,7 @@ Then open `http://localhost:8080`.
 
 - [Mobile beta instructions](./mobile/README.md)
 - [Java API documentation](./api/README.md)
+- [Longer development roadmap](./ROADMAP.md)
 - [Project journal and less polished thoughts](./PROJECT_JOURNAL.md)
 
 </details>
