@@ -8,7 +8,9 @@ This is a personal learning project where I combine nature, structured data and 
 
 ## Mobile beta preview
 
-<!-- The mobile beta video will be added here. -->
+[![Watch the first NordHerb mobile beta preview](https://img.youtube.com/vi/w_p4Oz_j1bI/hqdefault.jpg)](https://www.youtube.com/shorts/w_p4Oz_j1bI)
+
+▶️ [Watch the first NordHerb mobile beta preview on Korpilabs](https://www.youtube.com/shorts/w_p4Oz_j1bI)
 
 This is the first working draft of the NordHerb mobile app. It is still a beta and there is plenty left to build.
 
