@@ -17,7 +17,8 @@
           "cameraPermission": "NordHerb needs camera access so you can photograph a plant.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "ios": {
       "supportsTablet": true,

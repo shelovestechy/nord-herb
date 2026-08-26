@@ -1,6 +1,7 @@
 import type { IdentificationResult } from '../types/identification';
 import type { Language } from '../types/herb';
 import { getHerbIdByScientificName } from '../data/herbs';
+import { getDeviceId } from './deviceId';
 
 const apiUrl = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '');
 
@@ -38,6 +39,9 @@ export async function identifyPlant(imageUri: string, language: Language): Promi
   const response = await fetch(`${apiUrl}/api/v1/identifications`, {
     method: 'POST',
     body: form,
+    headers: {
+      'X-Device-ID': await getDeviceId(),
+    },
   });
 
   if (!response.ok) throw new Error(`Identification failed: ${response.status}`);

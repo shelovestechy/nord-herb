@@ -29,6 +29,14 @@ Run tests:
 
 Copy `.env.example` values to your own environment. Never commit a real API key.
 
+## Deploy the beta
+
+The repository root contains `render.yaml` and this folder contains the Dockerfile. In Render, create a new Blueprint from the GitHub repository. Render asks for `PLANTNET_API_KEY` during the first setup because the value is deliberately marked `sync: false`.
+
+The free beta service can sleep when it isn't being used so the first identification after a quiet period may take a moment. This is acceptable for friendly testing. A public release will need a more permanent service and persistent rate-limit storage.
+
+After deployment, set the returned HTTPS address as `EXPO_PUBLIC_API_URL` when building the phone app.
+
 ## Endpoint
 
 `POST /api/v1/identifications`

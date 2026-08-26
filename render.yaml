@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: nordherb-api
+    runtime: docker
+    plan: free
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PLANTNET_API_KEY
+        sync: false
+      - key: NORDHERB_DAILY_LIMIT
+        value: "5"

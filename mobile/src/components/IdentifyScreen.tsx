@@ -3,6 +3,7 @@ import {
   ActivityIndicator,
   Alert,
   Image,
+  Linking,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -156,6 +157,9 @@ export function IdentifyScreen({ language, text, onToggleLanguage, onOpenHerb }:
             <Text style={styles.resultsTitle}>{text.resultsTitle}</Text>
             {result.mode === 'demo' && <Text style={styles.demoBadge}>{text.demoBadge}</Text>}
           </View>
+          {typeof result.remainingDailyIdentifications === 'number' && (
+            <Text style={styles.remaining}>{text.remaining(result.remainingDailyIdentifications)}</Text>
+          )}
 
           {result.suggestions.map((suggestion, index) => (
             <Pressable
@@ -178,6 +182,9 @@ export function IdentifyScreen({ language, text, onToggleLanguage, onOpenHerb }:
           ))}
 
           <Text style={styles.warning}>{text.identificationWarning}</Text>
+          <Pressable onPress={() => Linking.openURL('https://my.plantnet.org/')}>
+            <Text style={styles.providerCredit}>{text.providerCredit}</Text>
+          </Pressable>
         </View>
       )}
     </ScrollView>
@@ -229,4 +236,6 @@ const styles = StyleSheet.create({
   score: { color: colors.mutedInk, fontFamily: typography.body, fontSize: 9, marginTop: 4 },
   openArrow: { color: colors.pine, fontSize: 20 },
   warning: { borderLeftColor: colors.rust, borderLeftWidth: 3, color: colors.mutedInk, fontFamily: typography.body, fontSize: 11, lineHeight: 17, marginTop: 18, paddingHorizontal: 10, paddingVertical: 3 },
+  remaining: { color: colors.moss, fontFamily: typography.body, fontSize: 10, fontWeight: '700', marginTop: 5 },
+  providerCredit: { color: colors.pine, fontFamily: typography.body, fontSize: 10, lineHeight: 15, marginTop: 14, textDecorationLine: 'underline' },
 });

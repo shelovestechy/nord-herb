@@ -49,6 +49,8 @@ const translations = {
     photoPermission: 'Kuvien käyttö tarvitaan kuvan valitsemiseen.',
     imageError: 'Kuvan avaaminen ei onnistunut. Kokeile uudelleen.',
     demoInfo: 'Oikea tunnistuspalvelu liitetään seuraavassa vaiheessa. Nyt voit testata koko käyttökokemuksen ilman API-avainta.',
+    remaining: (count: number) => `${count} tunnistusta jäljellä tänään`,
+    providerCredit: 'Kuvatunnistus perustuu Pl@ntNet recognition API -palveluun.',
     safetyLabels: {
       safe: 'Yleisesti turvallinen',
       caution: 'Käytä harkiten',
@@ -104,6 +106,8 @@ const translations = {
     photoPermission: 'Photo access is needed to choose a photo.',
     imageError: "The image couldn't be opened. Please try again.",
     demoInfo: 'The real identification service will be connected in the next stage. For now you can test the full experience without an API key.',
+    remaining: (count: number) => `${count} identifications left today`,
+    providerCredit: 'Image identification is based on the Pl@ntNet recognition API.',
     safetyLabels: {
       safe: 'Generally safe',
       caution: 'Use with care',
