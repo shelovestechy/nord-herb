@@ -4,8 +4,11 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.IOException;
 import java.util.List;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.MultipartBodyBuilder;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -21,9 +24,13 @@ final class PlantNetIdentificationProvider implements IdentificationProvider {
 
     @Override
     public IdentificationResponse identify(MultipartFile image, String language) throws IOException {
-        MultipartBodyBuilder body = new MultipartBodyBuilder();
-        body.part("images", new NamedByteArrayResource(image.getBytes(), safeFilename(image)))
-                .contentType(MediaType.parseMediaType(image.getContentType()));
+        HttpHeaders imageHeaders = new HttpHeaders();
+        imageHeaders.setContentType(MediaType.parseMediaType(image.getContentType()));
+
+        MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+        body.add("images", new HttpEntity<>(
+                new NamedByteArrayResource(image.getBytes(), safeFilename(image)),
+                imageHeaders));
 
         PlantNetResponse response = client.post()
                 .uri(uri -> uri.path("/v2/identify/all")
@@ -32,7 +39,7 @@ final class PlantNetIdentificationProvider implements IdentificationProvider {
                         .queryParam("nb-results", 3)
                         .build())
                 .contentType(MediaType.MULTIPART_FORM_DATA)
-                .body(body.build())
+                .body(body)
                 .retrieve()
                 .body(PlantNetResponse.class);
 
