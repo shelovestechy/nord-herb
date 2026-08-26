@@ -6,6 +6,16 @@ This is a personal learning project where I combine nature, structured data and 
 
 🌐 [Open the live NordHerb app](https://shelovestechy.github.io/nord-herb/)
 
+## Mobile beta preview
+
+<!-- The mobile beta video will be added here. -->
+
+This is the first working draft of the NordHerb mobile app. It is still a beta and there is plenty left to build.
+
+Plant photos will be added later because suitable image material isn't always easy to find. Some plant entries also need more detail and source checking.
+
+The app starts with 140 plants. My first goal is to grow the guide to cover Finland better. After that I want to expand it step by step to plants found across the Nordic countries. One forest at a time.
+
 ## What works now
 
 - 140 plant entries in Finnish and English
