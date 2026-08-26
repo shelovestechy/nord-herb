@@ -28,6 +28,8 @@ Starting or exporting the app runs the same sync automatically. Existing plant i
 
 ## Run with Expo Go
 
+The private beta currently uses Expo SDK 54 so it can run in the App Store and Google Play versions of Expo Go. A later installable build can move back to the latest Expo SDK.
+
 Install the dependencies and start Expo:
 
 ```powershell
