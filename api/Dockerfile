@@ -1,10 +1,10 @@
-FROM mcr.microsoft.com/java/jdk:21-zulu-ubuntu AS build
+FROM maven:3.9-eclipse-temurin-21-noble AS build
 
 WORKDIR /workspace
 COPY . .
-RUN chmod +x mvnw && ./mvnw -B -DskipTests package
+RUN mvn -B -DskipTests package
 
-FROM mcr.microsoft.com/java/jre:21-zulu-ubuntu
+FROM eclipse-temurin:21-jre-noble
 
 WORKDIR /app
 COPY --from=build /workspace/target/nordherb-api-*.jar app.jar
