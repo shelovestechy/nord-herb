@@ -3,7 +3,8 @@ import type { Language } from '../types/herb';
 import { getHerbIdByScientificName } from '../data/herbs';
 import { getDeviceId } from './deviceId';
 
-const apiUrl = process.env.EXPO_PUBLIC_API_URL?.replace(/\/$/, '');
+const defaultApiUrl = 'https://nordherb-api.onrender.com';
+const apiUrl = (process.env.EXPO_PUBLIC_API_URL ?? defaultApiUrl).replace(/\/$/, '');
 
 const demoResults: Record<Language, IdentificationResult> = {
   fi: {

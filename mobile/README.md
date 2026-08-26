@@ -11,7 +11,7 @@ This is the React Native, Expo and TypeScript version of NordHerb. The existing 
 - safety traffic lights
 - a proper placeholder when a photo is still missing
 - camera and photo-library flow for plant identification
-- three clearly labelled demo suggestions
+- three possible matches from the NordHerb beta API
 - automatic link from a scientific name back to a NordHerb plant page
 
 The identification result is a suggestion. It isn't proof that the plant is safe to collect or use. Plants have no interest in our release schedule or legal disclaimers.
@@ -39,14 +39,14 @@ Scan the QR code with Expo Go on Android. On iPhone scan it with the Camera app 
 
 ## Identification API
 
-Without `EXPO_PUBLIC_API_URL` the app stays in clearly visible demo mode. To use the Java backend:
+The beta uses `https://nordherb-api.onrender.com` by default. A different backend can still be used while developing:
 
 ```powershell
 $env:EXPO_PUBLIC_API_URL="https://your-api.example.com"
 pnpm start
 ```
 
-The Pl@ntNet API key belongs only in the backend. It must never be added here.
+The public API address is safe to include in the app. The Pl@ntNet API key belongs only in the backend. It must never be added here.
 
 ## Installable beta build
 

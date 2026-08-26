@@ -35,7 +35,7 @@ The repository root contains `render.yaml` and this folder contains the Dockerfi
 
 The free beta service can sleep when it isn't being used so the first identification after a quiet period may take a moment. This is acceptable for friendly testing. A public release will need a more permanent service and persistent rate-limit storage.
 
-After deployment, set the returned HTTPS address as `EXPO_PUBLIC_API_URL` when building the phone app.
+The private beta is running at `https://nordherb-api.onrender.com`. The mobile app uses this address by default. `EXPO_PUBLIC_API_URL` can override it for local development.
 
 ## Endpoint
 

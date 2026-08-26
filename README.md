@@ -19,7 +19,7 @@ This is a personal learning project where I combine nature, structured data and 
 - a separate offline editor for maintaining the data
 - a React Native mobile beta with the same 140 plant entries
 - a camera and photo-library flow for testing plant identification
-- a Java and Spring Boot API with a safe demo mode
+- a live Java and Spring Boot beta API for plant identification
 
 The photo collection is still very incomplete. Apparently plants refuse to follow a software release schedule.
 
@@ -78,9 +78,9 @@ Current work is mainly about:
 - making safety categories more consistent
 - testing offline behaviour on different devices
 - testing the mobile beta with real people
-- connecting the Java API to Pl@ntNet without exposing the API key
+- testing plant identification on iPhone and Android
 
-The mobile identification flow now works in a clearly labelled demo mode. The next step is connecting a private beta API key and hosting the Java service. The result will always be shown as a suggestion and never as certain identification.
+The mobile app now sends a photo to the hosted Java API and shows three possible matches from Pl@ntNet. The private provider key stays on the server. The result is always shown as a suggestion and never as certain identification.
 
 ## Run locally
 
