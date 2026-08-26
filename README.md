@@ -2,7 +2,7 @@
 
 A bilingual plant guide for Finnish and Nordic nature.
 
-This is a personal learning project where I combine nature, structured data and web development. The current version is a static web app built with HTML, CSS and JavaScript. It is online, works on mobile screens and keeps the core files available offline after the first visit.
+This is a personal learning project where I combine nature, structured data and web development. The published version is a static web app built with HTML, CSS and JavaScript. I am now building a React Native phone app and a small Java backend beside it.
 
 🌐 [Open the live NordHerb app](https://shelovestechy.github.io/nord-herb/)
 
@@ -17,6 +17,9 @@ This is a personal learning project where I combine nature, structured data and 
 - service worker for the core offline files
 - fallback illustrations when a plant photo is missing
 - a separate offline editor for maintaining the data
+- a React Native mobile beta with the same 140 plant entries
+- a camera and photo-library flow for testing plant identification
+- a Java and Spring Boot API with a safe demo mode
 
 The photo collection is still very incomplete. Apparently plants refuse to follow a software release schedule.
 
@@ -41,7 +44,7 @@ The last point became much bigger than I expected. A green leaf is not automatic
 
 ## Technical overview
 
-The published version does not use React Native or a backend. It is intentionally simple:
+The published website is intentionally simple. The mobile beta and API are separate so I can keep the working site online while learning new tools.
 
 ```text
 index.html             application page
@@ -51,6 +54,8 @@ data/herbs.json        bilingual plant data
 service-worker.js      offline cache for core files
 manifest.webmanifest   installable web app metadata
 tools/                 Herb Editor Lite and older editor experiments
+mobile/                React Native, Expo and TypeScript beta
+api/                   Java 21 and Spring Boot identification API
 ```
 
 Plant data stays in JSON for now. SQLite or another storage option may make sense later, but 140 plants do not need an enterprise database meeting just yet.
@@ -72,8 +77,10 @@ Current work is mainly about:
 - improving source documentation
 - making safety categories more consistent
 - testing offline behaviour on different devices
+- testing the mobile beta with real people
+- connecting the Java API to Pl@ntNet without exposing the API key
 
-Possible later ideas include personal notes, favourites, recipes and better regional filtering. Image recognition is only an idea at this point, not a feature.
+The mobile identification flow now works in a clearly labelled demo mode. The next step is connecting a private beta API key and hosting the Java service. The result will always be shown as a suggestion and never as certain identification.
 
 ## Run locally
 

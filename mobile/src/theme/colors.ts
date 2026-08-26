@@ -1,0 +1,17 @@
+export const colors = {
+  linen: '#E2D8C5',
+  oldPaper: '#EFE5D1',
+  paperLight: '#F6EFE1',
+  forestInk: '#29382F',
+  pine: '#3E5B45',
+  moss: '#78826A',
+  mutedInk: '#657067',
+  paperLine: '#CDBFA7',
+  rust: '#9B6046',
+  ochre: '#B08A4C',
+  safe: '#547359',
+  caution: '#A47B35',
+  toxic: '#9B6046',
+  deadly: '#7E3E35',
+  unreviewed: '#7C6849',
+} as const;

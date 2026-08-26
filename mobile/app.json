@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "NordHerb",
+    "slug": "nordherb",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#E2D8C5",
+    "splash": {
+      "backgroundColor": "#E2D8C5"
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "NordHerb needs access to the photo you choose for plant identification.",
+          "cameraPermission": "NordHerb needs camera access so you can photograph a plant.",
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shelovestechy.nordherb"
+    },
+    "android": {
+      "package": "com.shelovestechy.nordherb",
+      "adaptiveIcon": {
+        "backgroundColor": "#E2D8C5"
+      },
+      "predictiveBackGestureEnabled": false
+    }
+  }
+}
